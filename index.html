@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>智慧演算法 OS · Wisdom Algorithm OS</title>
+<style>
+:root{
+  --white:#ffffff;
+  --bg:#f8f9fc;
+  --bg2:#f0f2f8;
+  --ink:#0f1923;
+  --ink2:#3a4660;
+  --ink3:#6b7a99;
+  --blue:#1d4ed8;
+  --blue-l:#dbeafe;
+  --blue-m:#93c5fd;
+  --indigo:#4338ca;
+  --indigo-l:#e0e7ff;
+  --green:#15803d;
+  --green-l:#dcfce7;
+  --amber:#b45309;
+  --amber-l:#fef3c7;
+  --rose:#be123c;
+  --rose-l:#ffe4e6;
+  --violet:#6d28d9;
+  --violet-l:#ede9fe;
+  --teal:#0f766e;
+  --teal-l:#ccfbf1;
+  --border:#e2e8f0;
+  --shadow:0 2px 12px rgba(15,25,35,.07);
+  --shadow-md:0 6px 24px rgba(15,25,35,.11);
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+button{cursor:pointer;font:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ─── NAV ─── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;color:var(--blue)}
+.nav-logo .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--indigo));display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900}
+.nav-sub{font-size:11px;color:var(--ink3);font-weight:600;line-height:1.2}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-link{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink2);border:1px solid transparent;transition:.15s}
+.nav-link:hover,.nav-link.active{background:var(--blue-l);color:var(--blue);border-color:var(--blue-m)}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,#0f1d40 0%,#1e3a8a 50%,#1d4ed8 100%);color:#fff;padding:80px 24px 72px;text-align:center}
+.hero-eyebrow{display:inline-block;padding:6px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#93c5fd;margin-bottom:22px}
+.hero h1{font-size:clamp(36px,6vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:10px}
+.hero h1 span{color:#60a5fa}
+.hero-en{font-size:clamp(16px,2.5vw,26px);font-weight:300;letter-spacing:.1em;color:#93c5fd;margin-bottom:24px}
+.hero-sub{max-width:680px;margin:0 auto 32px;font-size:17px;color:#bfdbfe;line-height:1.8}
+.hero-sub-en{max-width:680px;margin:0 auto 40px;font-size:14px;color:#93c5fd;line-height:1.7;font-style:italic}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.hero-tag{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:13px;font-weight:700;color:#e0f2fe}
+.hero-quote{max-width:560px;margin:0 auto;padding:20px 24px;border-left:3px solid #60a5fa;background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;text-align:left}
+.hero-quote p{color:#dbeafe;font-size:15px;line-height:1.8;font-style:italic}
+.hero-quote .en{color:#93c5fd;font-size:13px;margin-top:6px}
+
+/* ─── SECTION WRAPPER ─── */
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.section{padding:64px 0 48px}
+.section-head{margin-bottom:40px}
+.section-head h2{font-size:clamp(24px,3.5vw,40px);font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.section-head .en{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.section-head p{color:var(--ink2);font-size:15px;line-height:1.75;max-width:720px}
+.section-head .p-en{color:var(--ink3);font-size:13px;line-height:1.7;max-width:720px;font-style:italic;margin-top:4px}
+.divider{height:1px;background:var(--border);margin:0}
+
+/* ─── ABILITY STRIP ─── */
+.ability-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px}
+.ability-card{padding:20px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow);text-align:center}
+.ability-card .num{font-size:28px;font-weight:900;color:var(--blue);line-height:1}
+.ability-card .zh{font-size:15px;font-weight:800;color:var(--ink);margin:6px 0 3px}
+.ability-card .en2{font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+.ability-card .desc{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.55}
+.ability-card .desc-en{font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5;font-style:italic}
+
+/* ─── TODAY PROBLEM ─── */
+.problem-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.prob-btn{padding:14px 10px;border:2px solid var(--border);border-radius:var(--r);background:var(--white);text-align:center;font-weight:800;font-size:14px;color:var(--ink2);transition:.15s;box-shadow:var(--shadow)}
+.prob-btn:hover,.prob-btn.sel{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.prob-btn .zh{display:block;font-size:15px;margin-bottom:3px}
+.prob-btn .en2{display:block;font-size:11px;font-weight:600;color:inherit;opacity:.7}
+.prob-result{margin-top:28px;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow-md);display:none}
+.prob-result.show{display:block}
+.prob-result h3{font-size:18px;font-weight:900;color:var(--blue);margin-bottom:6px}
+.prob-result .zh-ans{font-size:22px;font-weight:800;color:var(--ink);margin:12px 0 4px;line-height:1.4}
+.prob-result .en-ans{font-size:15px;color:var(--blue);font-weight:600;font-style:italic;margin-bottom:16px}
+.prob-result .truth{padding:16px;background:var(--blue-l);border-radius:8px;color:var(--blue);font-size:15px;font-weight:700;border-left:4px solid var(--blue)}
+.prob-result .truth-en{font-size:13px;font-style:italic;margin-top:6px;color:var(--indigo)}
+.prob-result .action{margin-top:14px;padding:14px;background:var(--green-l);border-radius:8px;color:var(--green);font-size:14px;font-weight:700}
+.prob-result .action-en{font-size:12px;font-style:italic;margin-top:4px;color:var(--teal)}
+
+/* ─── MODULE CARDS ─── */
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mod-card{padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow);transition:.15s}
+.mod-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.mod-card .mod-num{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--ink3);margin-bottom:10px}
+.mod-card .icon{font-size:28px;margin-bottom:10px}
+.mod-card h3{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.mod-card .mod-en{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--blue);margin-bottom:12px}
+.mod-card p{color:var(--ink2);font-size:14px;line-height:1.65}
+.mod-card .p-en{color:var(--ink3);font-size:12px;line-height:1.6;font-style:italic;margin-top:5px}
+.mod-card .tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:var(--blue-l);color:var(--blue)}
+
+/* ─── TRANSLATION MODULE ─── */
+.trans-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trans-card{padding:20px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+.trans-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.trans-emoji{font-size:22px}
+.trans-label{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.05em}
+.trans-from{font-size:20px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.trans-from-en{font-size:13px;color:var(--ink3);font-style:italic;margin-bottom:14px}
+.arrow{text-align:center;font-size:24px;color:var(--blue);margin:8px 0;font-weight:900}
+.trans-to{font-size:16px;font-weight:800;color:var(--blue);padding:12px;background:var(--blue-l);border-radius:8px;margin-bottom:4px}
+.trans-to-en{font-size:12px;color:var(--indigo);font-style:italic;padding:0 12px 10px;background:var(--blue-l);border-radius:0 0 8px 8px;margin-top:-4px}
+.trans-truth{margin-top:12px;font-size:13px;color:var(--ink2);padding:10px;background:var(--bg2);border-radius:8px}
+.trans-truth-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px}
+
+/* ─── TRUTH LIBRARY ─── */
+.truth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.truth-card{padding:20px;border-radius:var(--r);border:1px solid var(--border);background:var(--white);box-shadow:var(--shadow)}
+.truth-topic{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.truth-zh{font-size:16px;font-weight:800;color:var(--ink);line-height:1.45;margin-bottom:6px}
+.truth-en{font-size:13px;color:var(--blue);font-style:italic;line-height:1.55;margin-bottom:10px}
+.truth-quote{font-size:24px;font-weight:900;color:var(--blue);line-height:1.2;margin-bottom:4px}
+.truth-quote-en{font-size:14px;font-style:italic;color:var(--indigo);line-height:1.5;margin-bottom:10px}
+.truth-action{font-size:12px;color:var(--green);background:var(--green-l);padding:8px 12px;border-radius:6px;font-weight:700}
+.truth-action-en{font-size:11px;color:var(--teal);font-style:italic;margin-top:3px}
+
+/* ─── WISDOM QUOTES ─── */
+.quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.quote-card{padding:22px;border-radius:var(--r);border:1px solid var(--border);background:var(--white);box-shadow:var(--shadow);border-left:4px solid var(--blue)}
+.quote-main{font-size:18px;font-weight:800;color:var(--ink);line-height:1.45;margin-bottom:6px}
+.quote-en{font-size:13px;color:var(--blue);font-style:italic;line-height:1.55;margin-bottom:10px}
+.quote-context{font-size:13px;color:var(--ink2);line-height:1.6}
+.quote-context-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px}
+
+/* ─── DEBUG CENTER ─── */
+.debug-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.debug-card{padding:20px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+.debug-step{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.debug-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.debug-step h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:1px}
+.debug-step .en3{font-size:11px;color:var(--ink3);font-style:italic}
+.debug-body{font-size:13px;color:var(--ink2);line-height:1.65}
+.debug-body-en{font-size:11px;color:var(--ink3);line-height:1.6;font-style:italic;margin-top:5px}
+.debug-example{margin-top:12px;padding:12px;background:var(--indigo-l);border-radius:8px}
+.debug-example strong{display:block;font-size:13px;color:var(--indigo);font-weight:800;margin-bottom:4px}
+.debug-example p{font-size:12px;color:var(--ink2);line-height:1.6}
+.debug-example .en4{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+
+/* ─── REACTION VS WISDOM ─── */
+.rv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rv-card{padding:20px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+.rv-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.rv-emoji{font-size:20px}
+.rv-title{font-size:15px;font-weight:900;color:var(--ink)}
+.rv-en{font-size:11px;color:var(--ink3);font-style:italic}
+.rv-row{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:8px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.rv-bad{padding:10px 12px;background:var(--rose-l);font-size:13px;font-weight:700;color:var(--rose)}
+.rv-good{padding:10px 12px;background:var(--green-l);font-size:13px;font-weight:700;color:var(--green)}
+.rv-bad-en,.rv-good-en{font-size:11px;font-style:italic;opacity:.8;margin-top:2px}
+.rv-label{display:flex;gap:0;margin-bottom:6px}
+.rv-label span{flex:1;font-size:11px;font-weight:900;letter-spacing:.05em;padding:4px 12px;text-align:center}
+.rv-label .bad-l{background:var(--rose);color:#fff;border-radius:6px 0 0 0}
+.rv-label .good-l{background:var(--green);color:#fff;border-radius:0 6px 0 0}
+
+/* ─── DAILY TASKS ─── */
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.task-card{padding:20px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow)}
+.task-day{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.task-zh{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.task-en{font-size:12px;color:var(--blue);font-style:italic;margin-bottom:12px}
+.task-check{display:flex;align-items:center;gap:8px;margin-top:10px}
+.task-check input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.task-check label{font-size:13px;font-weight:700;color:var(--ink2)}
+.task-check .label-en{font-size:11px;color:var(--ink3);font-style:italic}
+.task-purpose{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:10px}
+.task-purpose-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+
+/* ─── LEVEL SYSTEM ─── */
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.level-card{padding:18px;border:2px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow);text-align:center;transition:.15s;cursor:pointer}
+.level-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.level-card.active{border-color:var(--blue);background:var(--blue-l)}
+.level-lv{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.level-zh{font-size:16px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.level-en{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.level-desc{font-size:12px;color:var(--ink2);line-height:1.55}
+.level-desc-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px}
+.level-detail{margin-top:24px;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow-md)}
+.level-detail h3{font-size:20px;font-weight:900;color:var(--blue);margin-bottom:6px}
+.level-detail .en5{font-size:13px;color:var(--indigo);font-style:italic;margin-bottom:16px}
+.level-detail p{font-size:14px;color:var(--ink2);line-height:1.75}
+.level-detail .pen{font-size:13px;color:var(--ink3);font-style:italic;margin-top:5px}
+
+/* ─── ABILITY TABLE ─── */
+.ability-table{width:100%;border-collapse:collapse}
+.ability-table th{background:var(--ink);color:#fff;padding:12px 16px;text-align:left;font-size:13px;font-weight:800}
+.ability-table th .th-en{font-size:10px;font-weight:600;opacity:.7;display:block;margin-top:2px;font-style:italic}
+.ability-table td{padding:14px 16px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+.ability-table tr:hover td{background:var(--blue-l)}
+.ability-table .zh-td{font-weight:800;color:var(--ink);font-size:16px}
+.ability-table .en-td{font-size:11px;color:var(--blue);font-weight:700;display:block;margin-top:2px;font-style:italic}
+.ability-table .result-td{color:var(--green);font-weight:800}
+.ability-table .result-en{font-size:11px;color:var(--teal);font-style:italic;display:block;margin-top:2px}
+.ability-table .how-td{color:var(--ink2);font-size:13px;line-height:1.65}
+.ability-table .how-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px;line-height:1.5}
+
+/* ─── FINAL QUOTE ─── */
+.final-section{padding:72px 24px;background:linear-gradient(135deg,#0f1d40,#1d4ed8);color:#fff;text-align:center}
+.final-section h2{font-size:clamp(24px,4vw,48px);font-weight:900;line-height:1.15;margin-bottom:10px}
+.final-section .fh-en{font-size:clamp(14px,2vw,22px);color:#93c5fd;font-style:italic;margin-bottom:28px;font-weight:300;letter-spacing:.04em}
+.final-section .fq{max-width:640px;margin:0 auto;font-size:17px;color:#bfdbfe;line-height:1.9}
+.final-section .fq-en{max-width:640px;margin:12px auto 0;font-size:14px;color:#93c5fd;line-height:1.75;font-style:italic}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .ability-strip,.problem-grid{grid-template-columns:repeat(2,1fr)}
+  .mod-grid,.truth-grid,.quote-grid,.debug-flow,.rv-grid,.task-grid,.level-grid,.trans-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .ability-strip,.problem-grid{grid-template-columns:repeat(2,1fr)}
+  .level-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="mark">🧠</div>
+      <div>
+        <div>智慧演算法 OS</div>
+        <div class="nav-sub">Wisdom Algorithm OS</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#today">今日問題</a>
+      <a class="nav-link" href="#translator">智慧翻譯</a>
+      <a class="nav-link" href="#truth">真理庫</a>
+      <a class="nav-link" href="#quotes">金句庫</a>
+      <a class="nav-link" href="#debug">除錯</a>
+      <a class="nav-link" href="#reaction">反應 vs 智慧</a>
+      <a class="nav-link" href="#daily">每日任務</a>
+      <a class="nav-link" href="#levels">等級系統</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">WISDOM ALGORITHM OS · 思維作業系統升級</div>
+  <h1>智慧演算法 OS<br><span>Wisdom Algorithm OS</span></h1>
+  <div class="hero-en">Every Day, Upgrade Your Thinking Operating System</div>
+  <p class="hero-sub">這不是一個教你成功的APP。<br>這是一個把「情緒反應者」訓練成「智慧建模者」的人生作業系統。</p>
+  <p class="hero-sub-en">This is not an app that teaches you how to succeed.<br>This is a life operating system that trains emotional reactors into wisdom builders.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">① 覺察力 Awareness</span>
+    <span class="hero-tag">② 建模力 Modeling</span>
+    <span class="hero-tag">③ 預測力 Prediction</span>
+    <span class="hero-tag">④ 更新力 Updating</span>
+    <span class="hero-tag">⑤ 決策力 Decision</span>
+    <span class="hero-tag">⑥ 執行力 Execution</span>
+    <span class="hero-tag">⑦ 智慧力 Wisdom</span>
+  </div>
+  <div class="hero-quote">
+    <p>從本能反應 → 刻意運算<br>從受害者思維 → 建模者思維<br>從情緒語言 → 智慧語言</p>
+    <p class="en">From instinct reaction → deliberate calculation<br>From victim mindset → modeler mindset<br>From emotional language → wisdom language</p>
+  </div>
+</section>
+
+<!-- 7 ABILITIES -->
+<div class="wrap">
+<section class="section" id="abilities">
+  <div class="section-head">
+    <div class="en">THE 7 CORE ABILITIES · 七大核心能力</div>
+    <h2>你最終會獲得什麼？</h2>
+    <p>每個模組都在訓練你的某一種能力。七種能力加在一起，就是你的智慧演算法OS。</p>
+    <p class="p-en">Each module trains one specific ability. All seven together form your Wisdom Algorithm OS.</p>
+  </div>
+  <div class="ability-strip">
+    <div class="ability-card">
+      <div class="num">①</div>
+      <div class="zh">覺察力</div>
+      <div class="en2">AWARENESS</div>
+      <div class="desc">能看見自己正在發生什麼事，而不是只是「感覺」它。</div>
+      <div class="desc-en">The ability to observe what is happening in yourself, not just feel it.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">②</div>
+      <div class="zh">建模力</div>
+      <div class="en2">MODELING</div>
+      <div class="desc">把問題看成結構，而不是個人化的攻擊或命運。</div>
+      <div class="desc-en">The ability to see problems as structures, not personal attacks or fate.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">③</div>
+      <div class="zh">預測力</div>
+      <div class="en2">PREDICTION</div>
+      <div class="desc">看得出可能的結果，讓你減少焦慮、做好準備。</div>
+      <div class="desc-en">The ability to see probable outcomes — reducing anxiety and increasing readiness.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">④</div>
+      <div class="zh">更新力</div>
+      <div class="en2">UPDATING</div>
+      <div class="desc">當現實和你的模型不符，你能快速更新而不是堅持錯誤。</div>
+      <div class="desc-en">When reality contradicts your model, you update fast instead of defending the error.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">⑤</div>
+      <div class="zh">決策力</div>
+      <div class="en2">DECISION</div>
+      <div class="desc">在不確定中，仍能選出目前最好的行動。</div>
+      <div class="desc-en">The ability to choose the best available action under uncertainty.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">⑥</div>
+      <div class="zh">執行力</div>
+      <div class="en2">EXECUTION</div>
+      <div class="desc">把「知道了」轉成「做到了」，縮短知行之間的距離。</div>
+      <div class="desc-en">The ability to convert knowing into doing — closing the gap between insight and action.</div>
+    </div>
+    <div class="ability-card">
+      <div class="num">⑦</div>
+      <div class="zh">智慧力</div>
+      <div class="en2">WISDOM</div>
+      <div class="desc">把前六種能力整合成一套持續進化的思維系統。</div>
+      <div class="desc-en">Integrating all six abilities into a continuously evolving thinking system.</div>
+    </div>
+    <div class="ability-card" style="background:linear-gradient(135deg,var(--blue-l),var(--indigo-l));border-color:var(--blue-m)">
+      <div class="num" style="color:var(--indigo)">∞</div>
+      <div class="zh">持續進化</div>
+      <div class="en2">CONTINUOUS EVOLUTION</div>
+      <div class="desc">這七種能力不是終點，是一個持續上升的螺旋。</div>
+      <div class="desc-en">These seven abilities are not a destination — they form an ever-rising spiral.</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- TODAY PROBLEM -->
+<section class="section" id="today">
+  <div class="section-head">
+    <div class="en">TODAY'S PROBLEM · 今天的問題</div>
+    <h2>今天你遇到什麼問題？</h2>
+    <p>選一個最符合你現在狀態的詞。APP會幫你把這個情緒翻譯成一個可以分析的問題。</p>
+    <p class="p-en">Pick the word that best describes your current state. The app will translate your emotion into an analyzable question.</p>
+  </div>
+  <div class="problem-grid" id="probGrid"></div>
+  <div class="prob-result" id="probResult">
+    <h3 id="prTitle"></h3>
+    <div class="zh-ans" id="prZh"></div>
+    <div class="en-ans" id="prEn"></div>
+    <div class="truth" id="prTruth"></div>
+    <div class="truth-en" id="prTruthEn"></div>
+    <div class="action" id="prAction"></div>
+    <div class="action-en" id="prActionEn"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MODULES -->
+<section class="section" id="modules">
+  <div class="section-head">
+    <div class="en">7 TRAINING MODULES · 七大訓練模組</div>
+    <h2>七個模組，七種訓練</h2>
+    <p>每個模組針對一種能力進行訓練。你可以每天選一個進入，也可以按順序完整走一遍。</p>
+    <p class="p-en">Each module targets one specific ability. Enter one per day, or work through them all in sequence.</p>
+  </div>
+  <div class="mod-grid">
+    <div class="mod-card">
+      <div class="mod-num">MODULE 01</div>
+      <div class="icon">🔄</div>
+      <h3>智慧翻譯器</h3>
+      <div class="mod-en">WISDOM TRANSLATOR</div>
+      <p>把你說的「情緒語言」翻譯成「可以分析的問題語言」。情緒是訊號，不是答案。把它翻譯對了，問題才能被解決。</p>
+      <p class="p-en">Translates your emotional language into analyzable question language. Emotions are signals, not answers. Only when translated correctly can problems be solved.</p>
+      <span class="tag">訓練覺察力 · Trains Awareness</span>
+    </div>
+    <div class="mod-card">
+      <div class="mod-num">MODULE 02</div>
+      <div class="icon">📖</div>
+      <h3>白話真理庫</h3>
+      <div class="mod-en">PLAIN TRUTH LIBRARY</div>
+      <p>每個問題背後都有一個被誤解的真理。這個模組幫你把扭曲的認知校正回來，看見事物的本來面目。</p>
+      <p class="p-en">Every problem hides a misunderstood truth. This module corrects distorted cognition, helping you see things as they actually are.</p>
+      <span class="tag">訓練認知升維 · Trains Cognitive Upgrade</span>
+    </div>
+    <div class="mod-card">
+      <div class="mod-num">MODULE 03</div>
+      <div class="icon">💬</div>
+      <h3>智慧金句庫</h3>
+      <div class="mod-en">WISDOM QUOTE LIBRARY</div>
+      <p>500個智慧金句，每一句都能改變你的神經迴路。反覆閱讀一句智慧的話，等於在大腦裡鋪新的思維道路。</p>
+      <p class="p-en">500 wisdom quotes, each one capable of rewiring your neural pathways. Repeatedly reading wisdom is like laying new thinking roads in your brain.</p>
+      <span class="tag">建立新神經迴路 · Builds New Neural Circuits</span>
+    </div>
+    <div class="mod-card">
+      <div class="mod-num">MODULE 04</div>
+      <div class="icon">🔍</div>
+      <h3>人生除錯中心</h3>
+      <div class="mod-en">LIFE DEBUG CENTER</div>
+      <p>把你的問題從表面一層一層往下挖：問題→結構→模式→模型→策略→行動。找到根源，才能真正解決。</p>
+      <p class="p-en">Dig through your problem layer by layer: problem → structure → pattern → model → strategy → action. Find the root to truly solve it.</p>
+      <span class="tag">訓練建模能力 · Trains Modeling Ability</span>
+    </div>
+    <div class="mod-card">
+      <div class="mod-num">MODULE 05</div>
+      <div class="icon">⚡</div>
+      <h3>自動反應 VS 智慧反應</h3>
+      <div class="mod-en">AUTO REACTION VS WISDOM RESPONSE</div>
+      <p>同樣的情況，你可以用本能反應，也可以用智慧反應。這個模組讓你看清楚差別，然後練習選擇。</p>
+      <p class="p-en">For any situation, you can react instinctively or respond with wisdom. This module shows you the difference, then trains you to choose.</p>
+      <span class="tag">訓練智慧演算法 · Trains Wisdom Algorithm</span>
+    </div>
+    <div class="mod-card">
+      <div class="mod-num">MODULE 06</div>
+      <div class="icon">✅</div>
+      <h3>每日升級任務</h3>
+      <div class="mod-en">DAILY UPGRADE MISSION</div>
+      <p>每天3分鐘，完成一個具體任務。知道了不算，做到了才算。每個任務都是把智慧從頭腦裡移動到生活裡。</p>
+      <p class="p-en">3 minutes a day, one concrete task. Knowing doesn't count — doing does. Each task moves wisdom from your head into your life.</p>
+      <span class="tag">把知道變做到 · From Knowing to Doing</span>
+    </div>
+    <div class="mod-card" style="grid-column:span 1">
+      <div class="mod-num">MODULE 07</div>
+      <div class="icon">🏆</div>
+      <h3>智慧等級系統</h3>
+      <div class="mod-en">WISDOM LEVEL SYSTEM</div>
+      <p>從Lv1反應者到Lv10建模大師，每個等級對應不同的思維能力。你現在在哪裡？你要去哪裡？</p>
+      <p class="p-en">From Lv1 Reactor to Lv10 Master Builder, each level corresponds to a different level of thinking ability. Where are you now? Where are you going?</p>
+      <span class="tag">追蹤成長進度 · Track Growth Progress</span>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- TRANSLATOR MODULE -->
+<section class="section" id="translator">
+  <div class="section-head">
+    <div class="en">MODULE 01 · WISDOM TRANSLATOR</div>
+    <h2>🔄 智慧翻譯器</h2>
+    <p>你說的情緒，背後有一個問題在等你去分析。把情緒翻譯成問題，是解決問題的第一步。</p>
+    <p class="p-en">Behind what you call an emotion, there is a question waiting to be analyzed. Translating emotion into question is the first step to solving it.</p>
+  </div>
+  <div class="trans-grid" id="transGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- TRUTH LIBRARY -->
+<section class="section" id="truth">
+  <div class="section-head">
+    <div class="en">MODULE 02 · PLAIN TRUTH LIBRARY</div>
+    <h2>📖 白話真理庫</h2>
+    <p>每一個讓你痛苦的情境，背後都有一個被誤解或忽略的真理。認識這個真理，痛苦就有了出口。</p>
+    <p class="p-en">Every situation causing you pain contains a misunderstood or overlooked truth. Recognize the truth, and the pain finds an exit.</p>
+  </div>
+  <div class="truth-grid" id="truthGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- WISDOM QUOTES -->
+<section class="section" id="quotes">
+  <div class="section-head">
+    <div class="en">MODULE 03 · WISDOM QUOTE LIBRARY</div>
+    <h2>💬 智慧金句庫</h2>
+    <p>每一句話都是一個新的思維迴路的種子。多讀幾遍，讓它在你的大腦裡生根。</p>
+    <p class="p-en">Each quote is a seed for a new neural circuit. Read it several times and let it take root in your brain.</p>
+  </div>
+  <div class="quote-grid" id="quoteGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- DEBUG CENTER -->
+<section class="section" id="debug">
+  <div class="section-head">
+    <div class="en">MODULE 04 · LIFE DEBUG CENTER</div>
+    <h2>🔍 人生除錯中心</h2>
+    <p>所有問題都有根源。這個工具教你一層一層往下挖，找到真正的節點，才能真正改變。</p>
+    <p class="p-en">All problems have a root cause. This tool teaches you to dig layer by layer to find the real node — only then can real change happen.</p>
+  </div>
+  <div class="debug-flow" id="debugGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- REACTION VS WISDOM -->
+<section class="section" id="reaction">
+  <div class="section-head">
+    <div class="en">MODULE 05 · AUTO REACTION VS WISDOM RESPONSE</div>
+    <h2>⚡ 自動反應 VS 智慧反應</h2>
+    <p>同一個情境，兩種選擇。一種讓你越來越小，一種讓你越來越大。每天練習選擇智慧那條路。</p>
+    <p class="p-en">Same situation, two choices. One makes you smaller, one makes you grow. Practice choosing the wisdom path every day.</p>
+  </div>
+  <div class="rv-grid" id="rvGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- DAILY TASKS -->
+<section class="section" id="daily">
+  <div class="section-head">
+    <div class="en">MODULE 06 · DAILY UPGRADE MISSION</div>
+    <h2>✅ 每日升級任務</h2>
+    <p>每天一個任務，每天升級一點點。三分鐘，但每天做，一年後你會是完全不同的人。</p>
+    <p class="p-en">One task per day, one small upgrade per day. Three minutes, but done daily — in a year you'll be an entirely different person.</p>
+  </div>
+  <div class="task-grid" id="taskGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- LEVEL SYSTEM -->
+<section class="section" id="levels">
+  <div class="section-head">
+    <div class="en">MODULE 07 · WISDOM LEVEL SYSTEM</div>
+    <h2>🏆 智慧等級系統</h2>
+    <p>你現在在哪個等級？點開每個等級，看看這個等級的特徵和升級方法。</p>
+    <p class="p-en">What level are you at now? Click each level to see its characteristics and how to level up.</p>
+  </div>
+  <div class="level-grid" id="levelGrid"></div>
+  <div class="level-detail" id="levelDetail" style="display:none"></div>
+</section>
+<div class="divider"></div>
+
+<!-- ABILITY TABLE -->
+<section class="section" id="abilitytable">
+  <div class="section-head">
+    <div class="en">ABILITY OUTCOMES TABLE · 能力成果總表</div>
+    <h2>你會獲得什麼？完整能力成果表</h2>
+    <p>每一種能力，對應一個具體的人生成果。這不是感覺更好，是真的變得更強。</p>
+    <p class="p-en">Each ability corresponds to a concrete life outcome. This isn't just feeling better — it's actually becoming stronger.</p>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="ability-table" id="abilityTable"></table>
+  </div>
+</section>
+</div>
+
+<!-- FINAL -->
+<section class="final-section">
+  <div class="wrap">
+    <h2>這不是一個教你成功的APP。<br>These are not success secrets.</h2>
+    <div class="fh-en">This is a life operating system that trains you to think like a wisdom builder.</div>
+    <p class="fq">
+      情緒反應者→智慧建模者<br>
+      受害者思維→建模者思維<br>
+      情緒語言→智慧語言<br><br>
+      每天升級你的思維作業系統。<br>
+      一年後，你的人生會讓自己嚇一跳。
+    </p>
+    <p class="fq-en">
+      From emotional reactor to wisdom builder.<br>
+      From victim mindset to modeling mindset.<br>
+      From emotional language to wisdom language.<br><br>
+      Every day, upgrade your thinking operating system.<br>
+      In one year, your life will surprise even yourself.
+    </p>
+  </div>
+</section>
+
+<script>
+// ── DATA ──────────────────────────────────────────
+const PROBLEMS = [
+  {zh:'焦慮',en:'Anxiety',q:'哪個預測不確定？',qen:'Which prediction is uncertain?',truth:'未來不確定不代表未來不好。不確定是資訊不足，不是結果已定。',truthen:'Uncertainty about the future does not mean the future is bad. Uncertainty means insufficient information, not a predetermined outcome.',action:'今天的任務：找出你在焦慮什麼、是哪個「預測」讓你不安，把它寫出來。',actionen:'Today's task: Identify what you're anxious about — which "prediction" is making you uneasy. Write it down.'},
+  {zh:'痛苦',en:'Pain',q:'哪個模型失效了？',qen:'Which model has failed?',truth:'痛苦是更新通知，不是人生判決書。它說「這裡需要改變」，不是「你完蛋了」。',truthen:'Pain is an update notification, not a life sentence. It says "change is needed here," not "you're done for."',action:'今天的任務：找出讓你痛苦的那個「期待」，問自己：這個期待是現實的嗎？',actionen:'Today's task: Find the expectation behind your pain. Ask yourself: Is this expectation realistic?'},
+  {zh:'生氣',en:'Anger',q:'哪個界線被侵犯了？',qen:'Which boundary was violated?',truth:'成熟不是不生氣，而是知道自己在保護什麼。生氣是在告訴你某個界線被侵犯了。',truthen:'Maturity is not the absence of anger — it's knowing what you're protecting. Anger tells you a boundary has been crossed.',action:'今天的任務：找出你在保護什麼，以及界線在哪裡。用語言說清楚，而不是用情緒表達。',actionen:'Today's task: Identify what you're protecting and where your boundary is. Express it in words, not through emotion.'},
+  {zh:'恐懼',en:'Fear',q:'哪個威脅被高估了？',qen:'Which threat is being overestimated?',truth:'恐懼是大腦的保護機制，但大腦常常高估威脅。問自己：最壞的結果真的那麼壞嗎？',truthen:'Fear is the brain's protection mechanism, but the brain often overestimates threats. Ask: Is the worst case really that bad?',action:'今天的任務：把你最怕的結果具體寫出來，然後評估它真正發生的可能性有多高。',actionen:'Today's task: Write out the specific outcome you fear most, then honestly assess how likely it actually is.'},
+  {zh:'迷茫',en:'Lost',q:'缺少的是地圖還是方向？',qen:'Are you missing a map or a direction?',truth:'迷茫說明你的地圖不夠完整，不是你能力不夠。地圖可以更新，迷茫只是暫時的。',truthen:'Feeling lost means your map is incomplete, not that you're incapable. Maps can be updated; feeling lost is temporary.',action:'今天的任務：把你知道的確定的事列出來，然後列出你最需要弄清楚的那一件事。',actionen:'Today's task: List what you know for certain, then identify the one thing you most need to clarify.'},
+  {zh:'失敗',en:'Failure',q:'哪個策略失效了？',qen:'Which strategy failed?',truth:'失敗的是方法，不是你。失敗是數據，告訴你這條路需要調整。它不是在說你不夠好。',truthen:'The method failed, not you. Failure is data — it tells you this path needs adjustment. It does not say you are not good enough.',action:'今天的任務：分析這次失敗的「策略」，找出哪一步需要不同的做法。',actionen:'Today's task: Analyze the strategy behind this failure. Find which step needs a different approach.'},
+  {zh:'關係',en:'Relationship',q:'哪個期待沒有被說清楚？',qen:'Which expectation was never clarified?',truth:'大多數關係問題的根源，是兩個人用不同的隱性期待在互動，卻都以為對方懂。',truthen:'Most relationship problems stem from two people interacting with different unspoken expectations, each assuming the other understands.',action:'今天的任務：找出你在這段關係裡最重要的一個隱性期待，然後練習把它說出來。',actionen:'Today's task: Identify your most important unspoken expectation in this relationship, then practice saying it out loud.'},
+  {zh:'健康',en:'Health',q:'身體在傳達什麼訊號？',qen:'What signal is your body sending?',truth:'身體的不舒服是訊號，不是刑罰。它在說「這裡有什麼需要被關注了」，不是說「你倒楣」。',truthen:'Physical discomfort is a signal, not a punishment. It says "something needs attention here," not "you're unlucky."',action:'今天的任務：找出最近身體最常傳達的訊號是什麼，問自己：它在提醒我注意什麼？',actionen:'Today's task: Notice the most frequent signal your body has been sending recently. Ask: What is it reminding me to pay attention to?'},
+  {zh:'學習',en:'Learning',q:'方法沒用還是模型不對？',qen:'Is the method wrong or is the model wrong?',truth:'學不進去通常不是你不夠努力，而是你用的方法和你的目標不匹配。換模型，不是逼自己。',truthen:'Struggling to learn is usually not about effort — it's that the method doesn't match the goal. Change the model, not your willpower.',action:'今天的任務：描述你現在的學習方法，問自己：這個方法真的適合你要達到的目標嗎？',actionen:'Today's task: Describe your current learning method and ask: Does this method actually suit the goal you're trying to reach?'},
+  {zh:'金錢',en:'Money',q:'錢的哪個信念讓你卡住？',qen:'Which money belief is blocking you?',truth:'對錢的態度通常來自童年的信念，而不是現實。這些信念可以被檢查和更新。',truthen:'Attitudes toward money usually come from childhood beliefs, not reality. These beliefs can be examined and updated.',action:'今天的任務：找出你對金錢最根深蒂固的一個信念，問自己：這個信念是從哪裡來的？它還適用嗎？',actionen:'Today's task: Find your deepest money belief. Ask: Where did this belief come from? Is it still valid?'},
+  {zh:'工作',en:'Work',q:'是工作問題還是意義問題？',qen:'Is this a work problem or a meaning problem?',truth:'對工作的不滿，常常不是工作本身的問題，而是你不清楚自己在這份工作裡要什麼。',truthen:'Dissatisfaction with work is often not about the work itself — it's that you're unclear about what you want from it.',action:'今天的任務：說出你在現在的工作裡最需要得到的3件事，然後評估你目前得到了幾件。',actionen:'Today's task: Name the 3 things you most need from your current work. Then evaluate how many of them you're actually getting.'},
+  {zh:'孩子',en:'Children',q:'是孩子問題還是動機系統問題？',qen:'Is this a child problem or a motivation system problem?',truth:'孩子表現出問題的地方，通常是在告訴你他的「需求沒被看見」，不是在故意讓你難堪。',truthen:'Where a child shows problems is usually them saying their needs aren't being seen — not deliberately trying to embarrass you.',action:'今天的任務：找出孩子讓你最頭痛的那個行為，問自己：他在用這個行為告訴我什麼？',actionen:'Today's task: Identify the child's most frustrating behavior. Ask: What is this behavior telling me about their unmet needs?'},
+  {zh:'婚姻',en:'Marriage',q:'是婚姻問題還是自我問題？',qen:'Is this a marriage problem or a self problem?',truth:'婚姻問題很少是「兩個人不合適」，更多是「兩個人都帶著沒有被整合的自己在互動」。',truthen:'Marriage problems are rarely about incompatibility — they're usually two people interacting while carrying unintegrated parts of themselves.',action:'今天的任務：找出你在這段婚姻裡最常出現的「自動反應」是什麼，然後問自己它來自哪裡。',actionen:'Today's task: Identify your most frequent automatic reaction in this marriage. Ask yourself where it comes from.'},
+  {zh:'癌症',en:'Cancer',q:'身體在用什麼方式說話？',qen:'How is the body speaking?',truth:'疾病是身體最大聲的訊號。它不是懲罰，而是一個強烈的邀請，邀請你看見之前忽略的東西。',truthen:'Disease is the body's loudest signal. It is not punishment, but a strong invitation to see what you've been ignoring.',action:'今天的任務：找出在這個疾病發生之前的一年裡，你的生活裡有什麼模式是一直在消耗你的。',actionen:'Today's task: Identify what patterns in your life were consistently draining you in the year before this illness appeared.'},
+  {zh:'人生',en:'Life',q:'哪個模型需要升級？',qen:'Which model of life needs upgrading?',truth:'人生困惑的根源，通常不是事情太複雜，而是你用來理解它的模型太舊了。模型可以更新。',truthen:'The root of life confusion is usually not that things are too complex — it's that the model you use to understand them is outdated. Models can be updated.',action:'今天的任務：找出你對「人生應該怎樣」的一個核心假設，問自己：這個假設是從哪裡來的？',actionen:'Today's task: Identify one core assumption you have about how life should work. Ask: Where did this assumption come from?'},
+];
+
+const TRANS_DATA = [
+  {emoji:'😟',from:'我很焦慮',fromen:'I am anxious',to:'哪個預測不確定？',toen:'Which prediction is uncertain?',truth:'焦慮=大腦在預測一個負面未來，但沒有足夠的資訊。任務是找到那個預測，評估它的可能性。',truthen:'Anxiety = brain predicting a negative future without enough information. The task: find that prediction and assess its probability.'},
+  {emoji:'😭',from:'我很痛苦',fromen:'I am suffering',to:'哪個模型失效了？',toen:'Which model has failed?',truth:'痛苦=你的某個「應該」和現實撞上了。任務是找到那個「應該」，問它是不是真的成立。',truthen:'Pain = one of your "shoulds" collided with reality. The task: find that "should" and question whether it holds true.'},
+  {emoji:'😠',from:'我很生氣',fromen:'I am angry',to:'哪個界線被侵犯了？',toen:'Which boundary was violated?',truth:'生氣=一個界線被侵犯了，或一個期待沒有被滿足。任務是找出那條界線，並用語言說清楚。',truthen:'Anger = a boundary was crossed or an expectation went unmet. The task: find that boundary and state it clearly in words.'},
+  {emoji:'😨',from:'我很恐懼',fromen:'I am afraid',to:'哪個威脅被高估了？',toen:'Which threat is overestimated?',truth:'恐懼=大腦在保護你，但常常誇大了威脅。任務是評估這個威脅的真實機率。',truthen:'Fear = brain protecting you, but often exaggerating the threat. The task: realistically assess the actual probability of the threat.'},
+  {emoji:'😵',from:'我很迷茫',fromen:'I am lost',to:'缺少的是地圖還是方向？',toen:'Missing a map or a direction?',truth:'迷茫=地圖不夠完整，不是你不行。任務是找出你現在知道的和最需要弄清楚的各是什麼。',truthen:'Feeling lost = incomplete map, not incapability. The task: identify what you know and what you most need to clarify.'},
+  {emoji:'😞',from:'我失敗了',fromen:'I failed',to:'哪個策略失效了？',toen:'Which strategy failed?',truth:'失敗=策略數據，不是個人評判。任務是分析這次失敗的策略，找出需要調整的環節。',truthen:'Failure = strategy data, not a personal judgment. The task: analyze the failed strategy and identify what needs adjusting.'},
+  {emoji:'😤',from:'我很委屈',fromen:'I feel wronged',to:'哪個期待沒被看見？',toen:'Which expectation went unseen?',truth:'委屈=我的付出或需求沒有被對方看見。任務是把它說出來，而不是讓對方猜。',truthen:'Feeling wronged = your contribution or needs went unnoticed. The task: say it clearly instead of expecting others to guess.'},
+  {emoji:'😔',from:'我沒有動力',fromen:'I have no motivation',to:'哪個意義感消失了？',toen:'What sense of meaning has disappeared?',truth:'沒動力=你和你正在做的事失去了意義連結。任務是重新找到這件事和你真正在乎的事的關係。',truthen:'No motivation = you've lost the meaning connection to what you're doing. The task: reconnect this activity to what you truly care about.'},
+  {emoji:'😒',from:'我很孤單',fromen:'I feel lonely',to:'哪個連結斷掉了？',toen:'Which connection has been severed?',truth:'孤單=你渴望被看見、被理解。任務是找到一個可以真實連結的人，然後主動出現。',truthen:'Loneliness = you long to be seen and understood. The task: find someone you can genuinely connect with, then proactively show up.'},
+  {emoji:'😣',from:'我被困住了',fromen:'I feel trapped',to:'哪個框架需要重建？',toen:'Which framework needs rebuilding?',truth:'被困住=你目前的思維框架讓你看不見出路。任務是找到這個框架的假設，然後問它是不是真的必要。',truthen:'Feeling trapped = your current thinking framework is blocking your view of exits. The task: find the framework's assumptions and question whether they're truly necessary.'},
+];
+
+const TRUTH_DATA = [
+  {topic:'焦慮 · Anxiety',zh:'未來不確定，不代表未來不好。',en:'Uncertainty about the future does not mean the future is bad.',quote:'預測力越高，焦慮越少。',quoteen:'The higher your prediction ability, the lower your anxiety.',action:'今天練習：列出3個可能的結果，包含好的、中等的和壞的。',actionen:'Today's practice: List 3 possible outcomes — good, medium, and bad.'},
+  {topic:'失敗 · Failure',zh:'失敗的是方法，不是你。每次失敗都是數據，不是判決書。',en:'The method failed, not you. Every failure is data, not a verdict.',quote:'失敗是更好方法的入場券。',quoteen:'Failure is the admission ticket to a better method.',action:'今天練習：分析這次失敗的策略，找出需要調整的那一步。',actionen:'Today's practice: Analyze the failed strategy. Find the step that needs adjustment.'},
+  {topic:'生氣 · Anger',zh:'成熟不是不生氣，而是知道自己在保護什麼。',en:'Maturity is not the absence of anger — it's knowing what you're protecting.',quote:'情緒是地圖，不是判斷。',quoteen:'Emotions are maps, not judgments.',action:'今天練習：找出你在保護什麼，用一句話說清楚你的界線。',actionen:'Today's practice: Identify what you're protecting. State your boundary in one sentence.'},
+  {topic:'痛苦 · Pain',zh:'痛苦是更新通知，不是人生判決書。它說「需要改變」，不是「你完蛋了」。',en:'Pain is an update notification, not a life sentence. It says "change needed," not "you're done."',quote:'沒有痛苦就沒有更新。',quoteen:'No pain, no update.',action:'今天練習：問自己：這個痛苦在告訴我什麼需要更新？',actionen:'Today's practice: Ask yourself: What does this pain want me to update?'},
+  {topic:'孤單 · Loneliness',zh:'孤單不是沒有人，而是沒有被真正看見。',en:'Loneliness is not the absence of people — it's the absence of being truly seen.',quote:'渴望連結是人類最基本的需求。',quoteen:'The desire for connection is the most basic human need.',action:'今天練習：找一個可以說真話的人，說一件你真正在想的事。',actionen:'Today's practice: Find someone you can be honest with and share one thing you're truly thinking.'},
+  {topic:'委屈 · Injustice',zh:'委屈通常來自期待沒有被說出來，而不是對方不在乎你。',en:'Feeling wronged usually comes from unexpressed expectations, not from others not caring.',quote:'說出來，不是要求，是尊重自己。',quoteen:'Speaking up is not demanding — it's respecting yourself.',action:'今天練習：把你的期待用「我需要⋯」的句型說出來，而不是等對方猜。',actionen:'Today's practice: State your expectation using "I need..." rather than waiting for others to guess.'},
+  {topic:'迷茫 · Confusion',zh:'迷茫說明你的地圖不夠完整，不是你能力不夠。地圖可以更新。',en:'Confusion means your map is incomplete, not that you're incapable. Maps can be updated.',quote:'迷茫是地圖升級前的狀態。',quoteen:'Confusion is the state just before your map upgrades.',action:'今天練習：把你確定知道的事列出來，再列出你最需要弄清楚的那一件事。',actionen:'Today's practice: List what you know for sure, then identify the one thing you most need to clarify.'},
+  {topic:'恐懼 · Fear',zh:'恐懼是大腦在保護你，但大腦常常高估威脅。',en:'Fear is your brain protecting you, but brains often overestimate threats.',quote:'問一下：最壞的結果真的那麼壞嗎？',quoteen:'Ask yourself: Is the worst-case scenario really that bad?',action:'今天練習：把你最怕的結果具體寫出來，評估它發生的真實機率。',actionen:'Today's practice: Write out the specific worst case. Honestly evaluate how likely it actually is.'},
+  {topic:'憤恨 · Resentment',zh:'憤恨是喝下毒藥希望對方死。你傷的是你自己。',en:'Resentment is drinking poison hoping the other person dies. You're hurting yourself.',quote:'原諒不是讓對方好過，是讓自己自由。',quoteen:'Forgiveness is not letting them off the hook — it's setting yourself free.',action:'今天練習：問自己：繼續抱著這個憤恨，對我有什麼好處？',actionen:'Today's practice: Ask: What benefit am I getting from holding onto this resentment?'},
+  {topic:'無動力 · No Motivation',zh:'沒有動力通常不是懶，而是你和你在做的事失去了意義連結。',en:'Lack of motivation is usually not laziness — it's a lost connection to meaning.',quote:'找回意義，動力自然回來。',quoteen:'Restore meaning and motivation naturally returns.',action:'今天練習：問自己：如果做這件事的結果非常成功，對我的生命有什麼意義？',actionen:'Today's practice: Ask: If this succeeded perfectly, what would it mean for my life?'},
+  {topic:'批評 · Criticism',zh:'批評裡可能有黃金，也可能是對方的投射。你的任務是分辨，不是全盤接受或全盤拒絕。',en:'Criticism may contain gold or may be the other person's projection. Your task: discern, not blindly accept or reject.',quote:'有用的批評是禮物，其他的是噪音。',quoteen:'Useful criticism is a gift; everything else is noise.',action:'今天練習：遇到批評時問：這裡有多少比例是事實？多少是對方的情緒？',actionen:'Today's practice: When facing criticism, ask: What percentage is fact? What percentage is their emotion?'},
+  {topic:'嫉妒 · Envy',zh:'嫉妒是在告訴你，你渴望某種東西但不相信自己可以得到。',en:'Envy tells you that you desire something but don't believe you can have it.',quote:'嫉妒是渴望的訊號，用它來找到你真正想要什麼。',quoteen:'Envy is a signal of desire — use it to find what you truly want.',action:'今天練習：找出你在嫉妒什麼，然後問：我為什麼不相信我可以得到它？',actionen:'Today's practice: Identify what you envy, then ask: Why don't I believe I can have it?'},
+];
+
+const QUOTES_DATA = [
+  {zh:'情緒是訊號，不是命令。',en:'Emotions are signals, not commands.',ctx:'情緒是在告訴你某件事，不是要你立刻行動。先理解它，再決定要不要動。',ctxen:'Emotions are telling you something — they're not ordering you to act. Understand first, then decide whether to move.'},
+  {zh:'痛苦是更新通知，不是人生判決書。',en:'Pain is an update notification, not a life sentence.',ctx:'痛苦的出現是因為你的模型和現實不符了。它是在通知你升級，不是在懲罰你。',ctxen:'Pain appears because your model no longer matches reality. It's notifying you to upgrade, not punishing you.'},
+  {zh:'預測力越高，焦慮越少。',en:'The higher your prediction ability, the lower your anxiety.',ctx:'焦慮的本質是對未來的不確定感。當你能更準確地預測，你就不再那麼怕了。',ctxen:'Anxiety is essentially fear of future uncertainty. When you can predict more accurately, fear decreases.'},
+  {zh:'失敗的是方法，不是你。',en:'The method failed, not you.',ctx:'把失敗和「我是誰」分開，你才能客觀分析這次失敗，找到下次更好的方法。',ctxen:'Separate failure from "who you are" — only then can you objectively analyze it and find a better method next time.'},
+  {zh:'成熟不是不生氣，而是知道自己在保護什麼。',en:'Maturity is not the absence of anger — it's knowing what you're protecting.',ctx:'生氣不是問題，不知道自己在生什麼氣才是問題。找到那個界線，問題就有了方向。',ctxen:'Anger is not the problem. Not knowing what you're angry about is the problem. Find the boundary and the problem has direction.'},
+  {zh:'迷茫是地圖升級前的狀態。',en:'Confusion is the state just before a map upgrade.',ctx:'你感到迷茫，因為你的舊地圖不夠用了，但新地圖還沒畫好。這是成長的必經之路。',ctxen:'You feel confused because your old map is insufficient but the new one isn't drawn yet. This is a necessary stage of growth.'},
+  {zh:'改變的最小單位，不是行動，是決定。',en:'The smallest unit of change is not action — it's decision.',ctx:'你可能還沒行動，但你已經做了決定。決定是改變真正的起點。',ctxen:'You may not have acted yet, but you've made a decision. Decision is the true starting point of change.'},
+  {zh:'現實不會傷害你，你對現實的詮釋才會。',en:'Reality doesn't hurt you — your interpretation of reality does.',ctx:'同樣的事發生，不同的詮釋產生不同的感受。你的詮釋是可以更新的。',ctxen:'The same event happens — different interpretations produce different feelings. Your interpretation can be updated.'},
+  {zh:'你不是你的情緒，你是那個觀察情緒的人。',en:'You are not your emotions — you are the one observing them.',ctx:'當你能「看見」你的情緒，你就有了選擇。反應者看不見，觀察者可以選擇。',ctxen:'When you can "observe" your emotions, you have choice. Reactors can't see; observers can choose.'},
+  {zh:'問題不是敵人，問題是導航系統。',en:'Problems are not enemies — they are navigation systems.',ctx:'每個問題都在告訴你需要往哪裡去。把問題當導航，你就不會只想消滅它。',ctxen:'Every problem tells you where you need to go. Treat problems as navigation and you stop just trying to eliminate them.'},
+  {zh:'你不需要控制結果，你需要改善輸入。',en:'You don't need to control outcomes — you need to improve inputs.',ctx:'專注在你能控制的事（輸入），讓你的系統產生更好的結果（輸出）。',ctxen:'Focus on what you can control (inputs) and let your system produce better results (outputs).'},
+  {zh:'批評裡可能有黃金，你的任務是分辨。',en:'Criticism may contain gold — your task is to discern.',ctx:'不要全盤接受，也不要全盤拒絕。把批評當資訊，而不是攻擊，你就可以從中取得你需要的。',ctxen:'Don't blindly accept or blindly reject. Treat criticism as information, not attack — then you can take what you need from it.'},
+  {zh:'你最大的限制，是你認為可能的事的範圍。',en:'Your greatest limitation is the scope of what you believe is possible.',ctx:'你的信念決定了你會嘗試什麼。擴大你相信可能的範圍，你的行動空間就自動擴大。',ctxen:'Your beliefs determine what you'll attempt. Expand what you believe is possible and your action space automatically expands.'},
+  {zh:'關係的品質等於對話的品質。',en:'The quality of a relationship equals the quality of its conversations.',ctx:'你們說得出真話嗎？你們能處理不舒服的話題嗎？這決定了這段關係能走多深。',ctxen:'Can you speak the truth to each other? Can you handle uncomfortable topics? This determines how deep the relationship can go.'},
+  {zh:'越怕犯錯，越容易犯錯。',en:'The more you fear making mistakes, the more mistakes you'll make.',ctx:'對錯誤的恐懼會讓你縮手，讓你不敢測試，讓你停在一個不會成長的舒適圈裡。',ctxen:'Fear of mistakes makes you hold back — you stop testing, you stay in a comfort zone where no growth is possible.'},
+  {zh:'原諒不是讓對方好過，是讓自己自由。',en:'Forgiveness is not letting them off the hook — it's setting yourself free.',ctx:'你的憤恨傷的是你自己，不是對方。放下不是縱容，是選擇把能量用在有意義的地方。',ctxen:'Your resentment hurts you, not them. Letting go is not condoning — it's choosing to use your energy for something meaningful.'},
+];
+
+const DEBUG_DATA = [
+  {step:'問題',en:'Problem',body:'把你現在遇到的事，用最具體的一句話說出來。不要用情緒詞，用描述詞。',bodyen:'State what you're facing in one concrete sentence. Use descriptive words, not emotional labels.',ex:{title:'例如 Example',zh:'「孩子不讀書」',en:'"My child won't study"'}},
+  {step:'結構',en:'Structure',body:'這個問題的結構是什麼？是人的問題、系統的問題、還是環境的問題？',bodyen:'What is the structure of this problem? Is it a people problem, a system problem, or an environmental problem?',ex:{title:'分析 Analysis',zh:'「不是孩子的問題，是動機系統的問題」',en:'"Not a child problem — a motivation system problem"'}},
+  {step:'模式',en:'Pattern',body:'這個問題是第一次發生，還是一個反覆出現的模式？什麼時候它會特別嚴重？',bodyen:'Is this the first time this problem appeared, or is it a recurring pattern? When does it get especially severe?',ex:{title:'觀察 Observation',zh:'「每次考試前都這樣，說明和考試恐懼有關」',en:'"It happens before every exam — connected to test anxiety"'}},
+  {step:'模型',en:'Model',body:'我目前用什麼假設在理解這個問題？這些假設是真的嗎？',bodyen:'What assumptions am I using to understand this problem? Are these assumptions actually true?',ex:{title:'挑戰 Challenge',zh:'「我假設「讀書=努力」，但孩子可能認為「讀書=沒有意義」」',en:'"I assumed study = effort, but the child may believe study = meaningless"'}},
+  {step:'策略',en:'Strategy',body:'基於新的理解，什麼策略最有可能有效？有哪些我之前沒想過的做法？',bodyen:'Based on the new understanding, what strategy is most likely to work? What approaches haven't you considered before?',ex:{title:'策略 Strategy',zh:'「從找回意義感著手，而不是施加更多壓力」',en:'"Start by restoring a sense of meaning, not applying more pressure"'}},
+  {step:'行動',en:'Action',body:'最小可行的第一步是什麼？我今天能做的具體行動是什麼？',bodyen:'What is the smallest viable first step? What is one concrete action I can take today?',ex:{title:'行動 Action',zh:'「今天花15分鐘問孩子：你覺得你的人生裡什麼是有意義的？」',en:'"Today: spend 15 minutes asking the child: What feels meaningful in your life?"'}},
+];
+
+const RV_DATA = [
+  {situation:'面對錯誤',siten:'When Facing a Mistake',bad:'保護自己，找理由辯解',baden:'Protect yourself, make excuses',good:'修正自己，找原因學習',gooden:'Correct yourself, find the cause, learn'},
+  {situation:'面對失敗',siten:'When Facing Failure',bad:'找藉口，責怪外部因素',baden:'Make excuses, blame external factors',good:'找原因，分析策略缺陷',gooden:'Find the cause, analyze strategic flaws'},
+  {situation:'面對批評',siten:'When Facing Criticism',bad:'情緒反應，立刻防禦',baden:'Emotional reaction, immediate defense',good:'資訊分析，分辨有用的部分',gooden:'Information analysis, discern what's useful'},
+  {situation:'面對問題',siten:'When Facing a Problem',bad:'怪環境、怪別人、怪時機',baden:'Blame environment, others, or timing',good:'找節點，找可以影響的因素',gooden:'Find the node, find what you can influence'},
+  {situation:'面對回饋',siten:'When Receiving Feedback',bad:'拒絕接受，保護自我形象',baden:'Reject feedback, protect self-image',good:'感謝回饋，把它當升級資料',gooden:'Welcome feedback, treat it as upgrade data'},
+  {situation:'面對成長',siten:'When Facing Growth',bad:'維持現狀，避免不確定',baden:'Maintain the status quo, avoid uncertainty',good:'持續更新，擁抱必要的不適',gooden:'Keep updating, embrace necessary discomfort'},
+  {situation:'面對衝突',siten:'When Facing Conflict',bad:'爭輸贏，要對方承認錯誤',baden:'Fight to win, demand the other admit fault',good:'找共識，理解雙方的需求',gooden:'Find common ground, understand both sides' needs'},
+  {situation:'面對不確定',siten:'When Facing Uncertainty',bad:'逃避，不做決定，等別人決定',baden:'Escape, avoid deciding, wait for others to choose',good:'接受不確定，做當下最好的決定',gooden:'Accept uncertainty, make the best decision available now'},
+];
+
+const TASK_DATA = [
+  {day:'第1天 Day 1',zh:'今天找到一個失效的模型',en:'Today: Find one model that has failed',purpose:'失效的模型是成長的入口。你以為是真理的東西，也許只是舊地圖。',purposeen:'Failed models are the entrance to growth. What you believed was truth may just be an old map.',label:'我找到了一個失效模型',labelen:'I found a failed model'},
+  {day:'第2天 Day 2',zh:'今天修正一個你之前做錯的決定',en:'Today: Correct one decision you made wrong before',purpose:'修正不是承認失敗，是升級你的判斷系統。每一次修正讓你下次更準確。',purposeen:'Correction is not admitting failure — it's upgrading your judgment system. Each correction makes you more accurate next time.',label:'我完成了一次修正',labelen:'I completed one correction'},
+  {day:'第3天 Day 3',zh:'今天感謝一個給你回饋的人',en:'Today: Thank someone who gave you feedback',purpose:'能給你回饋的人是稀有資源。感謝他，讓這個資源繼續對你開放。',purposeen:'People who give you feedback are rare resources. Thank them to keep that resource available to you.',label:'我感謝了一個人',labelen:'I thanked someone'},
+  {day:'第4天 Day 4',zh:'今天把一個情緒翻譯成問題',en:'Today: Translate one emotion into a question',purpose:'情緒是語言，你要學會讀它。把情緒翻成問題，你就開始能解決它。',purposeen:'Emotions are a language — learn to read them. Translate an emotion into a question and you can begin to solve it.',label:'我完成了一次翻譯',labelen:'I completed one translation'},
+  {day:'第5天 Day 5',zh:'今天找到一個你一直逃避的問題',en:'Today: Find one problem you've been avoiding',purpose:'逃避的問題會越來越大。現在面對它，讓它縮小到可以處理的大小。',purposeen:'Avoided problems only grow larger. Face it now and let it shrink to a manageable size.',label:'我面對了一個逃避的問題',labelen:'I faced an avoided problem'},
+  {day:'第6天 Day 6',zh:'今天更新一個過時的信念',en:'Today: Update one outdated belief',purpose:'你的信念是你的作業系統。過時的信念讓你跑在舊版本上。更新它。',purposeen:'Your beliefs are your operating system. Outdated beliefs keep you running on an old version. Update it.',label:'我更新了一個信念',labelen:'I updated one belief'},
+  {day:'第7天 Day 7',zh:'今天做一件讓你不舒服但有益的事',en:'Today: Do one thing that's uncomfortable but beneficial',purpose:'成長住在不舒服的邊緣。每次做一件讓你不舒服但有益的事，你的邊界就往外擴一點。',purposeen:'Growth lives at the edge of discomfort. Each time you do something uncomfortable but beneficial, your boundary expands.',label:'我完成了一件不舒服的事',labelen:'I did one uncomfortable thing'},
+  {day:'第8天 Day 8',zh:'今天問一個你害怕答案的問題',en:'Today: Ask one question whose answer you fear',purpose:'你害怕問的問題，通常是你最需要答案的問題。',purposeen:'The questions you're afraid to ask are usually the ones you most need the answers to.',label:'我問了一個害怕的問題',labelen:'I asked a question I feared'},
+  {day:'第9天 Day 9',zh:'今天把你最大的恐懼具體化',en:'Today: Make your biggest fear concrete and specific',purpose:'恐懼住在模糊裡，越模糊越大。把它具體化，它就縮小了。',purposeen:'Fear lives in vagueness — the vaguer, the bigger. Make it concrete and it shrinks.',label:'我把恐懼具體化了',labelen:'I made my fear concrete'},
+  {day:'第10天 Day 10',zh:'今天讓自己說一件真實的話',en:'Today: Let yourself say one honest true thing',purpose:'真實的話有一種力量，能清除你和自己之間、你和別人之間的霧。',purposeen:'Honest words have a power that clears the fog between you and yourself, and between you and others.',label:'我說了一件真實的事',labelen:'I said one honest true thing'},
+  {day:'第11天 Day 11',zh:'今天看見一個你自己製造的限制',en:'Today: Identify one limitation you've created yourself',purpose:'大多數限制不是外面的牆，是你自己相信的天花板。',purposeen:'Most limitations are not walls outside you — they're ceilings you believe in.',label:'我看見了一個自我限制',labelen:'I saw one self-imposed limitation'},
+  {day:'第12天 Day 12',zh:'今天設計下一週的最重要任務',en:'Today: Design the most important task for next week',purpose:'不設計，就被生活設計。用智慧演算法設計你的週，而不是讓週設計你。',purposeen:'If you don't design your life, life designs you. Use your wisdom algorithm to design your week instead.',label:'我完成了設計',labelen:'I completed the design'},
+];
+
+const LEVELS = [
+  {lv:'Lv 1',zh:'反應者',en:'REACTOR',desc:'遇到事情就直接反應，情緒帶著走，沒有空間思考。',descen:'Reacts immediately to events, led by emotions, with no space for thought.',detail:'你現在還在本能反應的階段。這不是批評，這是起點。每個人都從這裡開始。你的任務是開始注意你的反應，而不是改變它。注意就是第一步。',detailen:'You're currently at the instinct reaction stage. This is not criticism — this is the starting point. Everyone begins here. Your task: start noticing your reactions, not changing them. Noticing is the first step.',upgrade:'升級方法：開始問「我現在的感受是什麼？」每天一次。',upgradeen:'How to level up: Start asking "What am I feeling right now?" Once a day.'},
+  {lv:'Lv 2',zh:'覺察者',en:'OBSERVER',desc:'開始能看見自己的情緒，知道自己在發生什麼事。',descen:'Begins to see their own emotions and is aware of what is happening within themselves.',detail:'你已經開始能「看見」你的情緒，而不只是「活在」情緒裡。這是巨大的進步。看見和被淹沒是不同的事。你現在有了一個觀察者的位置。',detailen:'You've begun to "see" your emotions rather than just "live in" them. This is huge progress. Seeing is different from being submerged. You now have an observer's position.',upgrade:'升級方法：每次情緒出現，給它一個名字和一個問題。',upgradeen:'How to level up: Each time an emotion appears, give it a name and a question.'},
+  {lv:'Lv 3',zh:'分析者',en:'ANALYZER',desc:'能把問題拆解，找出結構和因果關係。',descen:'Able to break down problems and identify structures and cause-and-effect relationships.',detail:'你開始能分析了。你不只感受問題，你也能思考問題的結構。這讓你從「受害者」走向「研究者」。研究者看問題和受害者看問題，體驗完全不同。',detailen:'You've started analyzing. You don't just feel problems — you can think about their structure. This moves you from victim to researcher. The experience of viewing problems as a researcher vs. a victim is completely different.',upgrade:'升級方法：每個問題，練習問「為什麼這會發生？」不少於3個可能的原因。',upgradeen:'How to level up: For every problem, practice asking "Why did this happen?" with at least 3 possible reasons.'},
+  {lv:'Lv 4',zh:'建模者',en:'MODELER',desc:'能用模型理解世界，把複雜的事簡化成可操作的結構。',descen:'Uses models to understand the world, simplifying complex matters into actionable structures.',detail:'你開始用模型思考了。這表示你看問題不再是個案，而是系統。你能找到可以改變的節點，而不是試圖改變整個系統或責怪個人。',detailen:'You think in models now. This means you no longer see problems as individual cases but as systems. You can find nodes that can be changed, rather than trying to change the entire system or blaming individuals.',upgrade:'升級方法：遇到任何問題，先問「這個問題的結構是什麼？」',upgradeen:'How to level up: For any problem, first ask "What is the structure of this problem?"'},
+  {lv:'Lv 5',zh:'預測者',en:'PREDICTOR',desc:'能預測可能的結果，減少焦慮，做好準備。',descen:'Able to predict probable outcomes, reducing anxiety and increasing readiness.',detail:'你現在開始能預測了。這不是算命，而是基於你對模型的理解，你能推算出可能的走向。預測力讓你從「被動等待」走向「主動準備」。',detailen:'You can now predict. This is not fortune-telling — it's based on your understanding of models, allowing you to project probable directions. Prediction moves you from passive waiting to active preparation.',upgrade:'升級方法：每個重要決定，提前想3個可能的結果，包含你不想的那個。',upgradeen:'How to level up: For every important decision, imagine 3 possible outcomes in advance — including the one you don't want.'},
+  {lv:'Lv 6',zh:'更新者',en:'UPDATER',desc:'當模型不再有效，能快速更新而不是堅持錯誤。',descen:'When a model stops working, updates quickly instead of defending the error.',detail:'更新力是最難的，因為它需要你承認「我之前想的可能不對」。這需要的不是智力，而是謙遜。有謙遜的人才能快速更新，有快速更新的人才能快速成長。',detailen:'Updating is the hardest ability because it requires admitting "what I thought before may be wrong." This requires not intelligence, but humility. Those with humility update fast; those who update fast grow fast.',upgrade:'升級方法：每週問一次：「我這週更新了什麼？」',upgradeen:'How to level up: Ask once a week: "What did I update this week?"'},
+  {lv:'Lv 7',zh:'智慧者',en:'WISDOM HOLDER',desc:'把前六種能力整合，在不確定中做出智慧的選擇。',descen:'Integrates all six abilities, making wise choices in the midst of uncertainty.',detail:'你開始整合了。智慧不是知道很多事，而是在不確定中，還能找到最好的行動。智慧者不是沒有情緒，而是情緒不再控制他的決定。',detailen:'You've begun to integrate. Wisdom is not knowing many things — it's finding the best action amid uncertainty. The wise are not without emotions; emotions simply no longer control their decisions.',upgrade:'升級方法：遇到困難決定，先停頓3秒，問：「智慧的選擇是什麼？」',upgradeen:'How to level up: For difficult decisions, pause 3 seconds and ask: "What is the wise choice?"'},
+  {lv:'Lv 8',zh:'教練者',en:'COACH',desc:'能幫助他人看見他們自己看不見的東西。',descen:'Able to help others see what they cannot see in themselves.',detail:'你現在不只在升級自己，你開始能幫助別人看見盲點。這是一種能力的外溢，當你的模型夠清晰，你就自然而然地能幫助別人澄清他們的。',detailen:'You're no longer just upgrading yourself — you've begun helping others see their blind spots. This is an overflow of ability. When your model is clear enough, you naturally help others clarify theirs.',upgrade:'升級方法：每週找一個人，問他「你覺得你現在最大的盲點是什麼？」',upgradeen:'How to level up: Each week, ask someone: "What do you think is your biggest blind spot right now?"'},
+  {lv:'Lv 9',zh:'創造者',en:'CREATOR',desc:'用智慧演算法創造新的系統、工具或解決方案。',descen:'Uses the wisdom algorithm to create new systems, tools, or solutions.',detail:'你開始從「使用模型」走向「創造模型」。你看見現有系統的不足，然後建立更好的版本。這是你從學習者走向貢獻者的時刻。',detailen:'You've shifted from "using models" to "creating models." You see the insufficiency in existing systems and build better versions. This is the moment you move from learner to contributor.',upgrade:'升級方法：找一個你覺得系統設計很差的領域，設計一個更好的版本。',upgradeen:'How to level up: Find a domain where you think the system is poorly designed and design a better version.'},
+  {lv:'Lv 10',zh:'建模大師',en:'MASTER BUILDER',desc:'持續進化，永遠在升級，永遠在更新，永遠在創造。',descen:'Continuously evolving — always upgrading, always updating, always creating.',detail:'建模大師不是完美的人，而是持續進化的人。他知道每一張地圖都不完整，但他的地圖一直在變得更好。這不是終點，而是一種持續的狀態。',detailen:'A Master Builder is not a perfect person — they are a continuously evolving person. They know every map is incomplete, but their maps keep getting better. This is not a destination, but an ongoing state.',upgrade:'升級方法：永遠問「我現在的模型還可以怎麼更好？」',upgradeen:'How to level up: Always ask: "How can my current model be even better?"'},
+];
+
+const ABILITY_TABLE = [
+  {num:'①',zh:'覺察力',en:'Awareness',result:'看見問題',reen:'See the problem',how:'能看見自己現在在發生什麼，而不只是感覺它。覺察讓你從自動模式切換到手動模式。',howen:'Able to see what is happening in yourself, not just feel it. Awareness switches you from auto mode to manual mode.'},
+  {num:'②',zh:'建模力',en:'Modeling',result:'理解結構',reen:'Understand structure',how:'把問題看成結構和系統，找到可以改變的節點，而不是試圖改變整個混亂。',howen:'View problems as structures and systems, finding changeable nodes rather than trying to change the entire chaos.'},
+  {num:'③',zh:'預測力',en:'Prediction',result:'降低焦慮',reen:'Reduce anxiety',how:'基於對模型的理解，能預測可能的結果，讓你從被動等待走向主動準備。',howen:'Based on model understanding, predict probable outcomes — moving from passive waiting to active preparation.'},
+  {num:'④',zh:'更新力',en:'Updating',result:'快速成長',reen:'Grow fast',how:'當模型不再有效，能快速更新，不堅持錯誤。更新力是成長速度的關鍵。',howen:'When a model no longer works, update quickly without defending the error. Update speed is the key to growth speed.'},
+  {num:'⑤',zh:'決策力',en:'Decision',result:'做對選擇',reen:'Make the right choice',how:'在不確定中，仍能選出目前最好的行動，不陷入分析癱瘓或逃避決定。',howen:'Even in uncertainty, choose the best available action without falling into analysis paralysis or decision avoidance.'},
+  {num:'⑥',zh:'執行力',en:'Execution',result:'產生結果',reen:'Produce results',how:'把「知道了」轉成「做到了」。縮短知行之間的距離，讓智慧真正在生活裡生根。',howen:'Convert "I know" into "I did." Close the gap between knowing and doing so wisdom truly takes root in life.'},
+  {num:'⑦',zh:'智慧力',en:'Wisdom',result:'持續進化',reen:'Continuously evolve',how:'把前六種能力整合成一套持續進化的思維系統。不是知道很多，而是在不確定中做出最好的選擇。',howen:'Integrate all six abilities into a continuously evolving thinking system. Not knowing much — making the best choice amid uncertainty.'},
+];
+
+// ── RENDER ──────────────────────────────────────────
+// Today Problem
+const probGrid = document.getElementById('probGrid');
+PROBLEMS.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.className='prob-btn';
+  b.innerHTML=`<span class="zh">${p.zh}</span><span class="en2">${p.en}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.prob-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    const r=document.getElementById('probResult');
+    document.getElementById('prTitle').textContent=p.zh+' · '+p.en;
+    document.getElementById('prZh').textContent='→ '+p.q;
+    document.getElementById('prEn').textContent='→ '+p.qen;
+    document.getElementById('prTruth').textContent='💡 '+p.truth;
+    document.getElementById('prTruthEn').textContent=p.truthen;
+    document.getElementById('prAction').textContent='🎯 '+p.action;
+    document.getElementById('prActionEn').textContent=p.actionen;
+    r.classList.add('show');
+    r.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  probGrid.appendChild(b);
+});
+
+// Translator
+const transGrid=document.getElementById('transGrid');
+TRANS_DATA.forEach(t=>{
+  transGrid.innerHTML+=`<div class="trans-card">
+    <div class="trans-top"><div class="trans-emoji">${t.emoji}</div><div class="trans-label">情緒語言 → 問題語言 · Emotional → Question</div></div>
+    <div class="trans-from">${t.from}</div>
+    <div class="trans-from-en">${t.fromen}</div>
+    <div class="arrow">↓</div>
+    <div class="trans-to">${t.to}</div>
+    <div class="trans-to-en">${t.toen}</div>
+    <div class="trans-truth">${t.truth}</div>
+    <div class="trans-truth-en">${t.truthen}</div>
+  </div>`;
+});
+
+// Truth
+const truthGrid=document.getElementById('truthGrid');
+TRUTH_DATA.forEach(t=>{
+  truthGrid.innerHTML+=`<div class="truth-card">
+    <div class="truth-topic">${t.topic}</div>
+    <div class="truth-zh">${t.zh}</div>
+    <div class="truth-en">${t.en}</div>
+    <div class="truth-quote">${t.quote}</div>
+    <div class="truth-quote-en">${t.quoteen}</div>
+    <div class="truth-action">${t.action}</div>
+    <div class="truth-action-en">${t.actionen}</div>
+  </div>`;
+});
+
+// Quotes
+const quoteGrid=document.getElementById('quoteGrid');
+QUOTES_DATA.forEach(q=>{
+  quoteGrid.innerHTML+=`<div class="quote-card">
+    <div class="quote-main">${q.zh}</div>
+    <div class="quote-en">${q.en}</div>
+    <div class="quote-context">${q.ctx}</div>
+    <div class="quote-context-en">${q.ctxen}</div>
+  </div>`;
+});
+
+// Debug
+const debugGrid=document.getElementById('debugGrid');
+DEBUG_DATA.forEach((d,i)=>{
+  debugGrid.innerHTML+=`<div class="debug-card">
+    <div class="debug-step">
+      <div class="debug-num">${i+1}</div>
+      <div><h4>${d.step}</h4><div class="en3">${d.en}</div></div>
+    </div>
+    <div class="debug-body">${d.body}</div>
+    <div class="debug-body-en">${d.bodyen}</div>
+    <div class="debug-example">
+      <strong>${d.ex.title}</strong>
+      <p>${d.ex.zh}</p>
+      <div class="en4">${d.ex.en}</div>
+    </div>
+  </div>`;
+});
+
+// Reaction VS
+const rvGrid=document.getElementById('rvGrid');
+RV_DATA.forEach(r=>{
+  rvGrid.innerHTML+=`<div class="rv-card">
+    <div class="rv-head"><div class="rv-emoji">⚡</div><div><div class="rv-title">${r.situation}</div><div class="rv-en">${r.siten}</div></div></div>
+    <div class="rv-label"><span class="bad-l">❌ 自動反應 Auto Reaction</span><span class="good-l">✅ 智慧反應 Wisdom Response</span></div>
+    <div class="rv-row">
+      <div class="rv-bad">${r.bad}<div class="rv-bad-en">${r.baden}</div></div>
+      <div class="rv-good">${r.good}<div class="rv-good-en">${r.gooden}</div></div>
+    </div>
+  </div>`;
+});
+
+// Tasks
+const taskGrid=document.getElementById('taskGrid');
+TASK_DATA.forEach((t,i)=>{
+  taskGrid.innerHTML+=`<div class="task-card">
+    <div class="task-day">${t.day}</div>
+    <div class="task-zh">${t.zh}</div>
+    <div class="task-en">${t.en}</div>
+    <div class="task-purpose">${t.purpose}</div>
+    <div class="task-purpose-en">${t.purposeen}</div>
+    <div class="task-check">
+      <input type="checkbox" id="tc${i}">
+      <div><label for="tc${i}">${t.label}</label><div class="label-en">${t.labelen}</div></div>
+    </div>
+  </div>`;
+});
+
+// Levels
+const levelGrid=document.getElementById('levelGrid');
+const levelDetail=document.getElementById('levelDetail');
+LEVELS.forEach((l,i)=>{
+  const d=document.createElement('div');
+  d.className='level-card'+(i===0?' active':'');
+  d.innerHTML=`<div class="level-lv">${l.lv}</div><div class="level-zh">${l.zh}</div><div class="level-en">${l.en}</div><div class="level-desc">${l.desc}</div><div class="level-desc-en">${l.descen}</div>`;
+  d.onclick=()=>{
+    document.querySelectorAll('.level-card').forEach(x=>x.classList.remove('active'));
+    d.classList.add('active');
+    levelDetail.style.display='block';
+    levelDetail.innerHTML=`<h3>${l.lv} · ${l.zh}</h3><div class="en5">${l.en}</div><p>${l.detail}</p><p class="pen">${l.detailen}</p><p style="margin-top:14px;color:var(--blue);font-weight:800">🚀 ${l.upgrade}</p><p style="font-size:12px;color:var(--ink3);font-style:italic;margin-top:4px">${l.upgradeen}</p>`;
+    levelDetail.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  levelGrid.appendChild(d);
+});
+// Show first level detail by default
+levelDetail.style.display='block';
+const l=LEVELS[0];
+levelDetail.innerHTML=`<h3>${l.lv} · ${l.zh}</h3><div class="en5">${l.en}</div><p>${l.detail}</p><p class="pen">${l.detailen}</p><p style="margin-top:14px;color:var(--blue);font-weight:800">🚀 ${l.upgrade}</p><p style="font-size:12px;color:var(--ink3);font-style:italic;margin-top:4px">${l.upgradeen}</p>`;
+
+// Ability Table
+const at=document.getElementById('abilityTable');
+at.innerHTML=`<thead><tr>
+  <th>#</th>
+  <th>能力<div class="th-en">Ability</div></th>
+  <th>成果<div class="th-en">Outcome</div></th>
+  <th>如何培養<div class="th-en">How to Develop</div></th>
+</tr></thead><tbody>`;
+const atb=at.querySelector('tbody');
+ABILITY_TABLE.forEach(a=>{
+  atb.innerHTML+=`<tr>
+    <td style="font-size:20px;text-align:center">${a.num}</td>
+    <td><div class="zh-td">${a.zh}</div><div class="en-td">${a.en}</div></td>
+    <td><div class="result-td">${a.result}</div><div class="result-en">${a.reen}</div></td>
+    <td><div class="how-td">${a.how}</div><div class="how-en">${a.howen}</div></td>
+  </tr>`;
+});
+</script>
+</body>
+</html>
